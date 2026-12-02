@@ -206,6 +206,12 @@
   min-height: clamp(72px, 14vw, 180px);
 }
 
+/* Known image dimensions already reserve the correct space. A minimum
+   placeholder height would shrink on load, especially in packing-list tables. */
+.vp-doc img.vp-lazy-image[width][height] {
+  min-height: 0;
+}
+
 .vp-doc img.vp-lazy-image.is-priority-image.is-pending {
   opacity: 0.62;
   animation: vp-image-shimmer 1.4s linear infinite;
@@ -230,19 +236,7 @@
   }
 }
 
-@supports (content-visibility: auto) {
-  .vp-doc > p,
-  .vp-doc > ul,
-  .vp-doc > ol,
-  .vp-doc > table,
-  .vp-doc > .custom-block,
-  .vp-doc > img.vp-lazy-image,
-  .vp-doc .table-wrapper,
-  .vp-doc div[class*="language-"] {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 320px;
-  }
-}
+/* Keep real document heights available for accurate anchor navigation. */
 
 @media (prefers-reduced-motion: reduce) {
   .vp-doc img.vp-lazy-image {
